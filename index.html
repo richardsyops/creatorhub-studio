@@ -65,4 +65,4 @@ document.addEventListener("DOMContentLoaded",()=>{
  function route(){let key=location.hash.startsWith("#/")?location.hash.slice(2).split("?")[0]:"";if(!cfg.tabs.some(t=>t[0]===key)){key="board";history.replaceState(null,"","#/board")}document.querySelectorAll(".mv-nav a").forEach(a=>{if(a.dataset.route===key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});const board=key==="board";legacy.classList.toggle("mv-hidden",!board);panel.classList.toggle("mv-hidden",board);if(key==="calendar")panel.innerHTML=calendarView();if(key==="briefs"){panel.innerHTML=briefsView();bind(key)}if(key==="about")panel.innerHTML=overviewView()+aboutView()}
  window.addEventListener("hashchange",route);route();
 });
-</script></body></html>
+</script><script defer src="js/lab-backup.js" data-app="creatorhub" data-prefix="creatorhub,creator-hub"></script></body></html>
