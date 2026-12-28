@@ -38,7 +38,7 @@ const seed=[
 ];
 const columns=['Ideas','In production','Ready to publish'];
 const TASK_TYPES=['Campaign','Photography','Copy','Video','Design'];
-function validDate(value){if(typeof value!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const date=new Date(value+'T12:00:00');return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value}
+function validDate(value){if(typeof value!=='string'||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value))return false;const date=new Date(value+'T12:00:00');return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value}
 function validTask(task){return !!task&&typeof task==='object'&&!Array.isArray(task)&&Number.isSafeInteger(task.id)&&task.id>0&&typeof task.title==='string'&&task.title.trim().length>0&&task.title.length<=120&&TASK_TYPES.includes(task.type)&&validDate(task.due)&&columns.includes(task.status)&&typeof task.owner==='string'&&/^[A-Z0-9]{1,8}$/.test(task.owner)&&typeof task.note==='string'&&task.note.length<=240}
 function normalizeTasks(value){if(!Array.isArray(value))return seed.map(task=>({...task}));const ids=new Set();return value.filter(task=>validTask(task)&&!ids.has(task.id)&&ids.add(task.id)).map(task=>({...task}))}
 let tasks;try{tasks=normalizeTasks(JSON.parse(localStorage.getItem(STORE)||"null"))}catch(e){tasks=seed.map(task=>({...task}))}
